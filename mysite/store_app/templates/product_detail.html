@@ -1,0 +1,219 @@
+<div class="product-detail-container">
+  <div class="product-detail-card">
+    <div class="product-header">
+      <span class="category-badge">{{ products.category }}</span>
+      <h1 class="product-title">{{ products.product_name }}</h1>
+    </div>
+
+    <div class="product-image-wrapper">
+      {% if products.image %}
+        <img src="{{ products.image.url }}" alt="{{ products.product_name }}" class="product-image">
+      {% else %}
+        <div class="no-image">📷 Нет изображения</div>
+      {% endif %}
+    </div>
+
+    <div class="product-info">
+      <div class="info-section">
+        <h3 class="info-label">Описание</h3>
+        <p class="info-content">{{ products.description }}</p>
+      </div>
+
+      <div class="info-section">
+        <h3 class="info-label">Баасы</h3>
+        <p class="product-price">{{ products.price }} сом</p>
+      </div>
+    </div>
+
+    <div class="product-actions">
+      <a href="{% url 'product_list' %}" class="btn btn-secondary">
+        <span>← Назад</span>
+      </a>
+
+      <a href="{% url 'product_update' products.pk %}" class="btn btn-primary">
+        <span>✏️ Редактировать</span>
+      </a>
+
+      <a href="{% url 'product_delete' products.pk %}" class="btn btn-danger">
+        <span>🗑️ Удалить</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+.product-detail-container {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.product-detail-card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.product-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.category-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.product-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 15px 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.product-image-wrapper {
+  margin: 30px 0;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 500px;
+  object-fit: cover;
+}
+
+.no-image {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e2e8f0 100%);
+  padding: 80px;
+  text-align: center;
+  font-size: 1.5rem;
+  color: #718096;
+}
+
+.product-info {
+  margin: 30px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.info-section {
+  background: #f7fafc;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+}
+
+.info-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #667eea;
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-content {
+  font-size: 1.05rem;
+  color: #2d3748;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.product-price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.product-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  flex: 1;
+  min-width: 150px;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e2e8f0 100%);
+  color: #2d3748;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e0 100%);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #f56565 0%, #c53030 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(245, 101, 101, 0.3);
+}
+
+.btn-danger:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(245, 101, 101, 0.4);
+}
+
+.btn span {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .product-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+</style>
